@@ -1,0 +1,495 @@
+:root {
+  --bg: #0b0c0f;
+  --surface: #111318;
+  --card: #141821;
+  --text: #e8eaed;
+  --muted: #a8b0bd;
+  --primary: #7dd3fc;
+  --primary-2: #a78bfa;
+  --ring: #93c5fd;
+  --border: #202633;
+  --shadow-1: 0 8px 24px rgba(0, 0, 0, .35);
+  --radius: 14px;
+
+
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Noto Sans", Arial, sans-serif;
+  --fs-1: clamp(22px, 3vw, 28px);
+  --fs-2: 20px;
+  --fs-3: 16px;
+  --fs-4: 14px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffffcc;
+    --card: #ffffff;
+    --text: #0b0c0f;
+    --muted: #566075;
+    --border: #e6e8ee;
+    --shadow-1: 0 8px 24px rgba(0, 0, 0, .08);
+  }
+}
+
+
+* {
+  box-sizing: border-box
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0
+}
+
+body {
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(125, 211, 252, .12), transparent 60%),
+    radial-gradient(800px 400px at 120% 10%, rgba(167, 139, 250, .14), transparent 50%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+  font-size: var(--fs-3);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%
+}
+
+a {
+  color: inherit;
+  text-decoration: none
+}
+
+button {
+  font: inherit
+}
+
+input,
+select,
+textarea {
+  font: inherit
+}
+
+/* Contenedor */
+.container {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: 20px;
+}
+
+/* Header + Hero */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: saturate(1.2) blur(10px);
+  background: linear-gradient(180deg, rgba(0, 0, 0, .35), transparent 70%);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 12px
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+
+
+}
+
+.logo::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .25), transparent 60%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--fs-1);
+  letter-spacing: .2px
+}
+
+/* Filtros y controles */
+.filters {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 150px;
+  gap: 10px;
+  margin-block: 12px 6px;
+}
+
+.input,
+.select,
+textarea,
+button {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 12px;
+  border-radius: var(--radius);
+  transition: box-shadow .25s, transform .04s, border-color .2s, background .3s;
+}
+
+.input::placeholder,
+textarea::placeholder {
+  color: color-mix(in oklab, var(--muted), transparent 25%)
+}
+
+.select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 16px, calc(100% - 12px) 16px;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 28px
+}
+
+.input:focus,
+.select:focus,
+textarea:focus,
+button:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--ring) 35%, transparent);
+}
+
+/* Botones */
+button {
+  cursor: pointer
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  border: none;
+  color: #0b0c0f;
+  font-weight: 700;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+}
+
+button:hover {
+  transform: translateY(-1px)
+}
+
+button:active {
+  transform: translateY(0) scale(.99)
+}
+
+/* Utilidades */
+.muted {
+  color: var(--muted);
+  font-size: var(--fs-4)
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Grid de tarjetas */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+@media (max-width: 640px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr
+  }
+}
+
+/* Tarjeta de receta */
+.card {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--card), transparent 15%), var(--card));
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 2px);
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+  transition: transform .2s ease, box-shadow .3s ease, border-color .2s ease;
+  position: relative;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 64px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklab, var(--primary), var(--border) 70%);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .35);
+}
+
+.card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #0f1116;
+  filter: saturate(1.05) contrast(1.02);
+  transition: transform .6s ease;
+}
+
+.card:hover img {
+  transform: scale(1.03)
+}
+
+.card-body {
+  padding: 14px 14px 16px;
+  display: grid;
+  gap: 6px
+}
+
+.card-body h3 {
+  margin: 0;
+  font-size: var(--fs-2);
+  letter-spacing: .2px
+}
+
+.card-body p {
+  margin: 0
+}
+
+/* Dialog / Modal */
+dialog {
+  border: none;
+  padding: 0;
+  width: min(760px, 96vw);
+  border-radius: calc(var(--radius) + 2px);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--card), transparent 10%), var(--card));
+  color: var(--text);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+}
+
+dialog::backdrop {
+  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, .6)
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-body {
+  padding: 16px;
+  display: grid;
+  gap: 14px
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px
+}
+
+.two-col img {
+  border-radius: var(--radius);
+  height: 280px;
+  object-fit: cover
+}
+
+@media (max-width: 780px) {
+  .two-col {
+    grid-template-columns: 1fr
+  }
+}
+
+/* ⭐ Comentarios y rating */
+.modal-reviews {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
+}
+
+.stars {
+  font-size: 2rem;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.stars span.active {
+  color: gold;
+  text-shadow: 0 0 8px rgba(255, 215, 0, .4);
+}
+
+#lista-comentarios {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+#lista-comentarios li {
+  padding: 8px 10px;
+  background: color-mix(in oklab, var(--card), black 10%);
+  border-radius: var(--radius);
+  font-size: var(--fs-4);
+  color: var(--text);
+}
+
+#nuevo-comentario {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  resize: vertical;
+}
+
+#enviar-comentario {
+  justify-self: end;
+  font-weight: 600;
+  padding: 10px 16px;
+}
+
+/* Footer */
+footer {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--muted)
+}
+
+/* Animación sutil al cargar tarjetas */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+
+.card {
+  animation: fadeUp .35s ease both
+}
+
+.card:nth-child(2) {
+  animation-delay: .04s
+}
+
+.card:nth-child(3) {
+  animation-delay: .08s
+}
+
+.card:nth-child(4) {
+  animation-delay: .12s
+}
+
+.card:nth-child(5) {
+  animation-delay: .16s
+}
+
+/* Scrollbar (webkit) */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--border), var(--primary) 20%);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Accesibilidad extra */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important
+  }
+}
+
+.rating span {
+  margin-right: 5px;
+}
+
+#form-comentario {
+  margin: 1em 0;
+  display: flex;
+  flex-direction: column;
+  gap: .5em;
+}
+
+#form-comentario textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: .5em;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+#form-comentario button {
+  align-self: flex-end;
+  padding: .5em 1em;
+  border: none;
+  background: #0077cc;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#lista-comentarios li {
+  background: #f5f5f5;
+  margin: .3em 0;
+  padding: .5em;
+  border-radius: 5px;
+}

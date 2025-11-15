@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mundo Recetas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <header>
+    <div class="container hero">
+      <div class="title">
+        <div class="logo"><img src="img/IconoMundoRecetas.png"></div>
+        <h1>Mundo Recetas</h1>
+      </div>
+    </div>
+    <div class="container">
+      <div class="filters">
+        <input id="q" class="input" type="search" placeholder="Buscar por nombre…" />
+        <input id="byIng" class="input" type="text" placeholder="Ingredientes (coma)" />
+        <select id="byCat" class="select">
+          <option value="">Todas</option>
+          <option>Desayuno</option>
+          <option>Almuerzo</option>
+          <option>Cena</option>
+          <option>Postres</option>
+          <option>Vegetariano</option>
+          <option>Bebidas</option>
+        </select>
+        <select id="sortBy" class="select">
+          <option value="new">Más recientes</option>
+          <option value="az">Nombre (A–Z)</option>
+          <option value="time">Menor tiempo</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <section>
+      <h2>Recetas</h2>
+      <div id="count" class="muted"></div>
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <small class="muted">Recetario personal — solo lectura.</small>
+  </footer>
+
+  <!-- Modal para ver receta completa -->
+  <dialog id="modal-receta">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button id="cerrar-modal" class="btn-ghost">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="two-col">
+        <img id="modal-img" alt="">
+        <div>
+          <p id="modal-info" class="muted"></p>
+          <h3>Ingredientes</h3>
+          <ul id="modal-ingredientes"></ul>
+          <h3>Pasos</h3>
+          <ol id="modal-pasos"></ol>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
